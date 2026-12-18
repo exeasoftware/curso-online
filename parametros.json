@@ -4,34 +4,68 @@
     "clave": "super123456usuario",
     "telefono": "04148252604",
     "ippublica": "190.254.XXX.XXX",
-    "activo": false
+    "activo": false,
+    "nivel1": true,
+    "nivel2": true,
+    "nivel3": true,
+    "nivel4": true,
+    "nivel5": true,
+    "nivel6": true
   },
   {
     "usuario": "root",
     "clave": "123456",
     "telefono": "04148252604",
     "ippublica": "190.250.247.237",
-    "activo": true
+    "activo": true,
+    "nivel1": true,
+    "nivel2": true,
+    "nivel3": true,
+    "nivel4": true,
+    "nivel5": false,
+    "nivel6": false
+
   },
   {
     "usuario": "alexifernandolacruz8102@gmail.com",
     "clave": "123456",
     "telefono": "04247486454",
     "ippublica": "200.44.32.12",
-    "activo": true
+    "activo": true,
+    "nivel1": true,
+    "nivel2": true,
+    "nivel3": true,
+    "nivel4": true,
+    "nivel5": true,
+    "nivel6": true
+
   },
   {
     "usuario": "racu.200515@gmail.com",
     "clave": "4126066720",
     "telefono": "04126066720",
     "ippublica": "200.44.32.12",
-    "activo": true
+    "activo": true,
+    "nivel1": true,
+    "nivel2": true,
+    "nivel3": true,
+    "nivel4": true,
+    "nivel5": true,
+    "nivel6": true
+
   },
   {
     "usuario": "osiesoto@gmail.com",
     "clave": "4121092284",
     "telefono": "04121092284",
     "ippublica": "200.44.32.12",
-    "activo": true
+    "activo": true,
+    "nivel1": true,
+    "nivel2": true,
+    "nivel3": true,
+    "nivel4": true,
+    "nivel5": true,
+    "nivel6": true
+
   }
 ]

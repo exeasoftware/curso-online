@@ -182,71 +182,122 @@
         </div>
     </footer>
 
-    <script>
-        const misSistemas = [
-            {
-                nombre: "Desarrollo Web",
-                descripcion: "Inicio con codigo en etiquetas para el navegador como html - css.",
-                url: "inicio-html.html",
-                icono: "bi-cart3"
-            },
-            {
-                nombre: "Jquery",
-                descripcion: "Trata de entender este FrameWork, puedes usarlo en línea o descargarlo Jquery.",
-                url: "jquery-panel.html",
-                icono: "bi-car-front-fill"
-            },
-            {
-                nombre: "Bootstrap",
-                descripcion: "Haz tus páginas mas dinamicas ampliando las clases este framework combina javaScript, css, jquery.",
-                url: "bootstrap-panel.html",
-                icono: "bi-layers-half"
-            },
-            
-            {
-                nombre: "JavaScript",
-                descripcion: "Cursos ONLINE de Programación para uso de JavaScript (Bases mas importantes).",
-                url: "javascript-tutorial.html",
-                icono: "bi-chat"
-            },
-            {
-                nombre: "Editor",
-                descripcion: "Haz tu código en hipertexto y ve el resultado en la ventana siguiente.",
-                url: "ejercicio.html",
-                icono: "bi-chat"
-            },
-            {
-                nombre: "Tetris Arcade",
-                descripcion: "Juego Demostrativo solo HTML - JavaScript basado en tetris de 1984 del programador Alexei Pazshitnov.",
-                url: "tetris_arcade.html",
-                icono: "bi-people-fill"
+   <script>
+    const misSistemas = [
+        {
+            nombre: "Desarrollo Web",
+            descripcion: "Inicio con codigo en etiquetas para el navegador como html - css.",
+            url: "inicio-html.html",
+            icono: "bi-cart3",
+            nivel: 1
+        },
+        {
+            nombre: "Jquery",
+            descripcion: "Trata de entender este FrameWork, puedes usarlo en línea o descargarlo Jquery.",
+            url: "jquery-panel.html",
+            icono: "bi-car-front-fill",
+            nivel: 2
+        },
+        {
+            nombre: "Bootstrap",
+            descripcion: "Haz tus páginas mas dinamicas ampliando las clases este framework combina javaScript, css, jquery.",
+            url: "bootstrap-panel.html",
+            icono: "bi-layers-half",
+            nivel: 3
+        },
+        {
+            nombre: "JavaScript",
+            descripcion: "Cursos ONLINE de Programación para uso de JavaScript (Bases mas importantes).",
+            url: "javascript-tutorial.html",
+            icono: "bi-chat",
+            nivel: 4
+        },
+        {
+            nombre: "Editor",
+            descripcion: "Haz tu código en hipertexto y ve el resultado en la ventana siguiente.",
+            url: "ejercicio.html",
+            icono: "bi-chat",
+            nivel: 5
+        },
+        {
+            nombre: "Tetris Arcade",
+            descripcion: "Juego Demostrativo solo HTML - JavaScript basado en tetris de 1984 del programador Alexei Pazshitnov.",
+            url: "tetris_arcade.html",
+            icono: "bi-people-fill",
+            nivel: 6
+        }
+    ];
+
+    async function obtenerUsuarioActual() {
+        const usuarioActivo = sessionStorage.getItem('usuario_activo');
+        if (!usuarioActivo) return null;
+
+        let usuarios = [];
+        try {
+            const resp = await fetch('parametros.json', { cache: 'no-store' });
+            if (resp.ok) {
+                usuarios = await resp.json();
             }
-        ];
-
-        function cargarSistemas() {
-            const contenedor = document.getElementById('grid-sistemas');
-            contenedor.innerHTML = "";
-
-            misSistemas.forEach(sistema => {
-                const cardHTML = `
-                    <div class="col">
-                        <div class="system-card p-3 p-md-4 shadow-sm">
-                            <div class="icon-box">
-                                <i class="${sistema.icono}"></i>
-                            </div>
-                            <h4 class="card-title-sys h5 mb-2">${sistema.nombre}</h4>
-                            <p class="text-muted small mb-4">${sistema.descripcion}</p>
-                            <a href="${sistema.url}" class="btn btn-access w-100 py-2 btn-lg-md">
-                                Ingresar Sistema <i class="bi bi-arrow-right-short ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                `;
-                contenedor.innerHTML += cardHTML;
-            });
+        } catch (err) {
+            console.warn('No se pudo leer parametros.json:', err);
         }
 
-        document.addEventListener("DOMContentLoaded", cargarSistemas);
-    </script>
+        // Respaldo opcional si en tu login guardas cambios en localStorage
+        if (!usuarios.length) {
+            const local = localStorage.getItem('parametros_usuarios');
+            if (local) usuarios = JSON.parse(local);
+        }
+
+        return usuarios.find(u => u.usuario === usuarioActivo) || null;
+    }
+
+    function tieneNivelHabilitado(usuarioData, nivel) {
+        if (!usuarioData) return false;
+        if (usuarioData.activo === false || usuarioData.activo === 'false') return false;
+
+        const claveNivel = `nivel${nivel}`;
+        return usuarioData[claveNivel] === true || usuarioData[claveNivel] === 'true';
+    }
+
+    async function cargarSistemas() {
+        const contenedor = document.getElementById('grid-sistemas');
+        contenedor.innerHTML = "";
+
+        const usuarioData = await obtenerUsuarioActual();
+
+        misSistemas.forEach(sistema => {
+            const habilitado = tieneNivelHabilitado(usuarioData, sistema.nivel);
+
+            const badgeEstado = habilitado
+                ? `<span class="badge bg-success mb-2 align-self-start">Nivel ${sistema.nivel} habilitado</span>`
+                : `<span class="badge bg-secondary mb-2 align-self-start">Nivel ${sistema.nivel} bloqueado</span>`;
+
+            const botonHTML = habilitado
+                ? `<a href="${sistema.url}" class="btn btn-access w-100 py-2 btn-lg-md">
+                       Ingresar Sistema <i class="bi bi-arrow-right-short ms-1"></i>
+                   </a>`
+                : `<button type="button" class="btn btn-secondary w-100 py-2 mt-auto" disabled aria-disabled="true">
+                       <i class="bi bi-lock-fill me-1"></i> Requiere Nivel ${sistema.nivel}
+                   </button>`;
+
+            const cardHTML = `
+                <div class="col">
+                    <div class="system-card p-3 p-md-4 shadow-sm ${habilitado ? '' : 'opacity-75'}">
+                        <div class="icon-box">
+                            <i class="${sistema.icono}"></i>
+                        </div>
+                        ${badgeEstado}
+                        <h4 class="card-title-sys h5 mb-2">${sistema.nombre}</h4>
+                        <p class="text-muted small mb-4">${sistema.descripcion}</p>
+                        ${botonHTML}
+                    </div>
+                </div>
+            `;
+            contenedor.innerHTML += cardHTML;
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarSistemas);
+</script>
 </body>
 </html>
