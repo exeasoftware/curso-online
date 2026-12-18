@@ -22,8 +22,8 @@
     "nivel2": true,
     "nivel3": true,
     "nivel4": true,
-    "nivel5": false,
-    "nivel6": false
+    "nivel5": true,
+    "nivel6": true
 
   },
   {
@@ -35,7 +35,7 @@
     "nivel1": true,
     "nivel2": true,
     "nivel3": true,
-    "nivel4": true,
+    "nivel4": false,
     "nivel5": true,
     "nivel6": true
 
